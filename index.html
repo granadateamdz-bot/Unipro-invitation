@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة رسمية — النادي السمعي البصري Unipro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-deep: #0a1235;
+      --navy-royal: #14286b;
+      --navy-mid: #1d3688;
+      --burgundy-deep: #5a0e24;
+      --burgundy-royal: #8f1838;
+      --burgundy-bright: #a61e43;
+      --ivory: #fdf8ee;
+      --ivory-soft: #f7f0e1;
+      --ivory-border: #e5d7be;
+      --gold-light: #e3bd7a;
+      --gold-mid: #c99a4b;
+      --gold-dark: #9f742c;
+      --ink-dark: #13192b;
+      --ink-muted: #4a5268;
+      --white: #ffffff;
+      --error-bg: #fff1f2;
+      --error-border: #fda4af;
+      --error-text: #881337;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-card: 0 14px 36px rgba(10, 18, 53, 0.12);
+      --shadow-hero: 0 22px 54px rgba(10, 18, 53, 0.28);
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--ivory-soft);
+      color: var(--ink-dark);
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(201, 154, 75, 0.11) 0%, transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(143, 24, 56, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(20, 40, 107, 0.08) 0%, transparent 45%);
+    }
+
+    body[dir="ltr"] {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    .font-editorial {
+      font-family: 'Amiri', 'Cairo', serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 18, 53, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(227, 189, 122, 0.32);
+      color: var(--ivory);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ivory);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.4px;
+      color: var(--gold-light);
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      font-size: 0.76rem;
+      color: rgba(253, 248, 238, 0.85);
+      line-height: 1.3;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+      border-color: rgba(227, 189, 122, 0.35);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(227, 189, 122, 0.45);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-mid));
+      color: var(--navy-deep);
+      box-shadow: 0 2px 8px rgba(201, 154, 75, 0.35);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(145deg, var(--navy-deep) 0%, var(--navy-royal) 55%, var(--burgundy-deep) 100%);
+      color: var(--ivory);
+      padding: 46px 0 56px;
+      position: relative;
+      border-bottom: 3px solid var(--gold-mid);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(227, 189, 122, 0.24);
+      border-radius: var(--radius-lg);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(143, 24, 56, 0.45);
+      border: 1px solid rgba(227, 189, 122, 0.55);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ivory);
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      color: var(--gold-light);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(253, 248, 238, 0.92);
+      margin-bottom: 24px;
+      max-width: 580px;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .hero-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(227, 189, 122, 0.35);
+      color: var(--ivory);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-mid));
+      color: var(--navy-deep);
+      border: none;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(201, 154, 75, 0.3);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(227, 189, 122, 0.42);
+    }
+
+    .btn-outline-ivory {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ivory);
+      border: 1px solid rgba(227, 189, 122, 0.55);
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-outline-ivory:hover {
+      background: rgba(143, 24, 56, 0.45);
+      border-color: var(--gold-light);
+    }
+
+    /* Interactive Touch-to-Open Invitation Card */
+    .invitation-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .invitation-card {
+      width: 100%;
+      background: var(--ivory);
+      color: var(--ink-dark);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--gold-mid);
+      box-shadow: var(--shadow-hero);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .invitation-cover {
+      padding: 28px 24px;
+      background: linear-gradient(160deg, var(--ivory) 0%, #f5ebd6 100%);
+      border-bottom: 1px dashed var(--gold-dark);
+      cursor: pointer;
+      text-align: center;
+      position: relative;
+      user-select: none;
+    }
+
+    .invitation-cover:hover {
+      background: linear-gradient(160deg, #fffdf9 0%, #f1e2c4 100%);
+    }
+
+    .emblem-frame {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 22px;
+      background: var(--navy-deep);
+      border: 2px solid var(--gold-mid);
+      box-shadow: 0 8px 20px rgba(10, 18, 53, 0.18);
+    }
+
+    .cover-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--burgundy-royal);
+      margin-bottom: 6px;
+    }
+
+    .cover-heading {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .cover-club {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy-royal);
+      margin-bottom: 16px;
+    }
+
+    .tap-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--burgundy-royal);
+      color: var(--ivory);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid var(--gold-light);
+      transition: var(--transition);
+    }
+
+    .invitation-cover:hover .tap-pill {
+      background: var(--navy-deep);
+      transform: scale(1.02);
+    }
+
+    .invitation-letter {
+      display: none;
+      padding: 26px 24px 28px;
+      background: var(--ivory);
+      animation: fadeReveal 0.35s ease;
+    }
+
+    .invitation-card.is-open .invitation-letter {
+      display: block;
+    }
+
+    .invitation-card.is-open .invitation-cover {
+      padding: 20px 22px;
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy-royal));
+      border-bottom: 2px solid var(--gold-mid);
+    }
+
+    .invitation-card.is-open .emblem-frame {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+    }
+
+    .invitation-card.is-open .cover-kicker {
+      color: var(--gold-light);
+    }
+
+    .invitation-card.is-open .cover-heading {
+      color: var(--ivory);
+      font-size: 1.35rem;
+    }
+
+    .invitation-card.is-open .cover-club {
+      color: rgba(253, 248, 238, 0.88);
+      margin-bottom: 10px;
+    }
+
+    .invitation-card.is-open .tap-pill {
+      background: rgba(143, 24, 56, 0.85);
+      font-size: 0.78rem;
+      padding: 6px 14px;
+    }
+
+    @keyframes fadeReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .letter-salutation {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--burgundy-royal);
+      margin-bottom: 10px;
+    }
+
+    .letter-body {
+      font-size: 0.94rem;
+      color: var(--ink-dark);
+      margin-bottom: 14px;
+    }
+
+    .letter-meta-box {
+      background: #f5ecda;
+      border-inline-start: 4px solid var(--burgundy-royal);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+      color: var(--navy-deep);
+      font-weight: 600;
+    }
+
+    .signatures-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--burgundy-royal);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      border-top: 1px solid var(--ivory-border);
+      padding-top: 14px;
+    }
+
+    .signatures-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .sig-item {
+      background: var(--white);
+      border: 1px solid var(--ivory-border);
+      border-top: 3px solid var(--navy-royal);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .sig-name {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--navy-deep);
+      line-height: 1.35;
+    }
+
+    .sig-role {
+      font-size: 0.76rem;
+      color: var(--burgundy-royal);
+      font-weight: 700;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .letter-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-burgundy-sm {
+      background: var(--burgundy-royal);
+      color: var(--ivory);
+      border: none;
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .btn-burgundy-sm:hover {
+      background: var(--navy-deep);
+    }
+
+    .btn-close-card {
+      background: transparent;
+      color: var(--navy-deep);
+      border: 1px solid var(--navy-royal);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-close-card:hover {
+      background: var(--navy-deep);
+      color: var(--ivory);
+    }
+
+    /* Sections */
+    .section {
+      padding: 54px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 34px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: rgba(20, 40, 107, 0.08);
+      color: var(--burgundy-royal);
+      border: 1px solid rgba(143, 24, 56, 0.25);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .section-subtitle {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Event Details Grid */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .detail-card {
+      background: var(--ivory);
+      border: 1px solid var(--ivory-border);
+      border-top: 4px solid var(--navy-royal);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+
+    .detail-card:nth-child(even) {
+      border-top-color: var(--burgundy-royal);
+    }
+
+    .detail-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-mid);
+    }
+
+    .detail-icon {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 12px;
+      border-radius: 12px;
+      background: var(--navy-deep);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      border: 1px solid var(--gold-mid);
+    }
+
+    .detail-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--burgundy-royal);
+      margin-bottom: 6px;
+    }
+
+    .detail-value {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      line-height: 1.45;
+    }
+
+    /* 5 Student Clubs */
+    .clubs-section {
+      background: linear-gradient(180deg, rgba(20, 40, 107, 0.04) 0%, rgba(143, 24, 56, 0.04) 100%);
+      border-top: 1px solid var(--ivory-border);
+      border-bottom: 1px solid var(--ivory-border);
+    }
+
+    .clubs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .club-card {
+      background: var(--ivory);
+      border: 1px solid var(--ivory-border);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+
+    .club-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-mid);
+    }
+
+    .club-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .club-monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy-deep), var(--burgundy-royal));
+      color: var(--gold-light);
+      border: 1px solid var(--gold-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .club-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      line-height: 1.3;
+    }
+
+    .club-field {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .club-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--navy-deep);
+      color: var(--ivory);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gold-mid);
+      transition: var(--transition);
+    }
+
+    .club-link:hover {
+      background: var(--burgundy-royal);
+      color: var(--gold-light);
+    }
+
+    /* RSVP Section */
+    .rsvp-wrapper {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--ivory);
+      border: 2px solid var(--gold-mid);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #cbb99a;
+      background: var(--white);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy-royal);
+      box-shadow: 0 0 0 3px rgba(20, 40, 107, 0.14);
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 13px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gold-light);
+      background: linear-gradient(135deg, var(--navy-deep), var(--burgundy-royal));
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .status-banner.success {
+      display: block;
+      background: #eef3ff;
+      color: var(--navy-deep);
+      border: 1.5px solid var(--navy-royal);
+      border-inline-start: 5px solid var(--gold-dark);
+    }
+
+    .status-banner.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-text);
+      border: 1.5px solid var(--error-border);
+      border-inline-start: 5px solid var(--burgundy-royal);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--navy-deep);
+      color: var(--ivory);
+      border-top: 3px solid var(--gold-mid);
+      padding: 28px 0;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .footer-copy {
+      font-size: 0.84rem;
+      color: rgba(253, 248, 238, 0.82);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .details-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        justify-content: center;
+        text-align: center;
+      }
+      .brand-link {
+        justify-content: center;
+      }
+      .nav-links {
+        display: none;
+      }
+      .details-grid,
+      .form-grid,
+      .signatures-grid {
+        grid-template-columns: 1fr;
+      }
+      .rsvp-wrapper {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body dir="rtl">
+
+  <!-- Top Navigation & Language Switcher -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-link">
+        <!-- Custom Inline SVG UNIPRO CLUB Emblem (Stylized P + Filmstrip + Play Triangle) -->
+        <svg width="42" height="42" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="UNIPRO CLUB Logo">
+          <rect x="6" y="6" width="108" height="108" rx="26" fill="#14286b" stroke="#e3bd7a" stroke-width="4" />
+          <!-- Filmstrip ribbon -->
+          <path d="M22 30 H66 C82 30 92 39 92 52 C92 65 82 74 66 74 H40 V94 H22 Z" fill="#8f1838" stroke="#fdf8ee" stroke-width="3" stroke-linejoin="round" />
+          <!-- Film perforations -->
+          <rect x="28" y="36" width="6" height="6" rx="1.5" fill="#e3bd7a" />
+          <rect x="39" y="36" width="6" height="6" rx="1.5" fill="#e3bd7a" />
+          <rect x="50" y="36" width="6" height="6" rx="1.5" fill="#e3bd7a" />
+          <rect x="61" y="36" width="6" height="6" rx="1.5" fill="#e3bd7a" />
+          <!-- Stylized P inner window -->
+          <path d="M40 46 H64 C70 46 74 49 74 52 C74 55 70 58 64 58 H40 Z" fill="#fdf8ee" />
+          <!-- Play icon accent -->
+          <polygon points="68,66 96,80 68,94" fill="#e3bd7a" stroke="#0a1235" stroke-width="2.5" stroke-linejoin="round" />
+        </svg>
+
+        <div class="brand-text">
+          <span class="brand-title" data-i18n="brandTitle">UNIPRO CLUB</span>
+          <span class="brand-subtitle" data-i18n="brandSubtitle">النادي السمعي البصري — جامعة محمد البشير الإبراهيمي</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#invitation-card" data-i18n="navCard">بطاقة الدعوة</a>
+          <a href="#event-details" data-i18n="navDetails">تفاصيل اليوم المفتوح</a>
+          <a href="#clubs" data-i18n="navClubs">الأندية الخمسة</a>
+          <a href="#rsvp" data-i18n="navRsvp">تأكيد الحضور</a>
+        </nav>
+
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button type="button" id="btn-ar" class="lang-btn active" onclick="setLang('ar')">AR</button>
+          <button type="button" id="btn-fr" class="lang-btn" onclick="setLang('fr')">FR</button>
+          <button type="button" id="btn-en" class="lang-btn" onclick="setLang('en')">ENG</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Interactive Touch-to-Open Invitation Card -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge" data-i18n="heroBadge">دعوة رسمية • جامعة محمد البشير الإبراهيمي</div>
+        <h1 class="hero-title" data-i18n="heroTitle">
+          اليوم المفتوح للنادي السمعي البصري <span>Unipro</span>
+        </h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          مساحة جامعية تجمع طلبة جامعة محمد البشير الإبراهيمي وضيوفها وأعضاء الأندية الطلابية للاحتفاء بصناعة الصورة والصوت والإبداع الطلابي تحت سقف واحد.
+        </p>
+
+        <div class="hero-highlights">
+          <div class="hero-chip" data-i18n="chipDate">الأحد 13 ديسمبر 2026</div>
+          <div class="hero-chip" data-i18n="chipTime">الساعة 10:00 صباحاً</div>
+          <div class="hero-chip" data-i18n="chipVenue">قاعة المحاضرات عبد الحميد بن هدوڤة</div>
+        </div>
+
+        <div class="hero-cta-row">
+          <button type="button" class="btn-gold" onclick="openCardAndScroll()" data-i18n="ctaOpenCard">
+            افتح بطاقة الدعوة باللمس
+          </button>
+          <a href="#rsvp" class="btn-outline-ivory" data-i18n="ctaRsvp">
+            تأكيد الحضور الآن
+          </a>
+        </div>
+      </div>
+
+      <!-- Touch-to-Open Invitation Card -->
+      <div id="invitation-card" class="invitation-stage">
+        <div id="cardBox" class="invitation-card" aria-live="polite">
+          <div class="invitation-cover" onclick="toggleCard()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard();}">
+            <div class="emblem-frame">
+              <svg width="54" height="54" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M22 28 H66 C82 28 92 37 92 50 C92 63 82 72 66 72 H40 V94 H22 Z" fill="#8f1838" stroke="#fdf8ee" stroke-width="3.5" stroke-linejoin="round" />
+                <rect x="28" y="34" width="6" height="6" rx="1.5" fill="#e3bd7a" />
+                <rect x="39" y="34" width="6" height="6" rx="1.5" fill="#e3bd7a" />
+                <rect x="50" y="34" width="6" height="6" rx="1.5" fill="#e3bd7a" />
+                <rect x="61" y="34" width="6" height="6" rx="1.5" fill="#e3bd7a" />
+                <path d="M40 44 H64 C70 44 74 47 74 50 C74 53 70 56 64 56 H40 Z" fill="#fdf8ee" />
+                <polygon points="68,64 98,79 68,94" fill="#e3bd7a" stroke="#0a1235" stroke-width="2.5" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <div class="cover-kicker" data-i18n="coverKicker">UNIPRO CLUB • OFFICIAL INVITATION</div>
+            <h2 class="cover-heading" data-i18n="coverHeading">بطاقة دعوة رسمية</h2>
+            <div class="cover-club" data-i18n="coverClub">النادي السمعي البصري — جامعة محمد البشير الإبراهيمي</div>
+
+            <div class="tap-pill">
+              <span id="tapActionLabel" data-i18n="tapToOpen">المس البطاقة لفتح الدعوة</span>
+            </div>
+          </div>
+
+          <div class="invitation-letter">
+            <div class="letter-salutation" data-i18n="letterSalutation">حضرات الطلبة والضيوف الكرام،</div>
+            <p class="letter-body" data-i18n="letterBody1">
+              يتشرف النادي السمعي البصري لجامعة محمد البشير الإبراهيمي (Unipro) بدعوتكم لحضور فعاليات اليوم المفتوح للنادي، في لقاء جامعي يجمع طلبة الجامعة وضيوفها وأعضاء الأندية الطلابية للاحتفاء بالصورة والصوت والمبادرات الإبداعية.
+            </p>
+            <p class="letter-body" data-i18n="letterBody2">
+              سيكون هذا الموعد فرصة للتعارف واكتشاف مسارات العمل الطلابي والتقني والفني داخل أنديتنا المتسارعة، وبدايةً جديدة لكل طالب طموح يبحث عن منصة تبرز مواهبه.
+            </p>
+
+            <div class="letter-meta-box" data-i18n="letterMeta">
+              الأحد 13 ديسمبر 2026 • الساعة 10:00 صباحاً • قاعة المحاضرات عبد الحميد بن هدوڤة
+            </div>
+
+            <div class="signatures-title" data-i18n="signaturesTitle">الهيئة القيادية للنادي السمعي البصري Unipro</div>
+            <div class="signatures-grid">
+              <div class="sig-item">
+                <div class="sig-name" data-i18n="sig1Name">كنزة ڤاسمي</div>
+                <div class="sig-role" data-i18n="sig1Role">رئيسة النادي السمعي البصري Unipro</div>
+              </div>
+              <div class="sig-item">
+                <div class="sig-name" data-i18n="sig2Name">وائل غرنوط</div>
+                <div class="sig-role" data-i18n="sig2Role">أمين مكتب النادي</div>
+              </div>
+              <div class="sig-item">
+                <div class="sig-name" data-i18n="sig3Name">آدم</div>
+                <div class="sig-role" data-i18n="sig3Role">نائب رئيس النادي</div>
+              </div>
+            </div>
+
+            <div class="letter-actions">
+              <a href="#rsvp" class="btn-burgundy-sm" data-i18n="letterRsvpBtn">تأكيد الحضور</a>
+              <button type="button" class="btn-close-card" onclick="toggleCard(false)" data-i18n="closeCardBtn">إغلاق البطاقة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Event Details Section -->
+  <section id="event-details" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag" data-i18n="detailsTag">برنامج ومواعيد التظاهرة</div>
+        <h2 class="section-title" data-i18n="detailsTitle">تفاصيل اليوم المفتوح</h2>
+        <p class="section-subtitle" data-i18n="detailsSubtitle">
+          نرحب بجميع الطلبة والمهتمين بمجالات الإعلام السمعي البصري، التصميم، البرمجة، التنشيط، والأنشطة الثقافية الجامعية.
+        </p>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-card">
+          <div class="detail-icon">01</div>
+          <div class="detail-label" data-i18n="labelEvent">المناسبة</div>
+          <div class="detail-value" data-i18n="valEvent">اليوم المفتوح للنادي السمعي البصري Unipro</div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-icon">13</div>
+          <div class="detail-label" data-i18n="labelDate">التاريخ</div>
+          <div class="detail-value" data-i18n="valDate">الأحد 13 ديسمبر 2026</div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-icon">10h</div>
+          <div class="detail-label" data-i18n="labelTime">التوقيت</div>
+          <div class="detail-value" data-i18n="valTime">الساعة 10:00 صباحاً</div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-icon">P</div>
+          <div class="detail-label" data-i18n="labelVenue">المكان</div>
+          <div class="detail-value" data-i18n="valVenue">قاعة المحاضرات عبد الحميد بن هدوڤة</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Five Associated Student Clubs -->
+  <section id="clubs" class="section clubs-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag" data-i18n="clubsTag">منظومة العمل الطلابي</div>
+        <h2 class="section-title" data-i18n="clubsTitle">الأندية الطلابية المتسارعة — تحت مظلة Unipro</h2>
+        <p class="section-subtitle" data-i18n="clubsSubtitle">
+          خمسة أندية، خمسة مسارات إبداعية، وأبواب مفتوحة لكل طالب يريد أن يبدأ من هنا.
+        </p>
+      </div>
+
+      <div class="clubs-grid">
+        <article class="club-card">
+          <div class="club-top">
+            <div class="club-monogram">DX</div>
+            <div>
+              <h3 class="club-name">Digix Club</h3>
+              <p class="club-field" data-i18n="clubDigixField">للرقمنة والتصميم الغرافيكي</p>
+            </div>
+          </div>
+          <a href="https://gmohammedanes.github.io/DigixSite/" target="_blank" rel="noopener noreferrer" class="club-link" data-i18n="visitClub">زيارة النادي</a>
+        </article>
+
+        <article class="club-card">
+          <div class="club-top">
+            <div class="club-monogram">VX</div>
+            <div>
+              <h3 class="club-name">VOX Club</h3>
+              <p class="club-field" data-i18n="clubVoxField">للتنشيط والتقديم</p>
+            </div>
+          </div>
+          <a href="https://gmohammedanes.github.io/VOX/" target="_blank" rel="noopener noreferrer" class="club-link" data-i18n="visitClub">زيارة النادي</a>
+        </article>
+
+        <article class="club-card">
+          <div class="club-top">
+            <div class="club-monogram">AR</div>
+            <div>
+              <h3 class="club-name">ARIA / Area Club</h3>
+              <p class="club-field" data-i18n="clubAreaField">للإنشاد والموسيقى</p>
+            </div>
+          </div>
+          <a href="https://gmohammedanes.github.io/Area/" target="_blank" rel="noopener noreferrer" class="club-link" data-i18n="visitClub">زيارة النادي</a>
+        </article>
+
+        <article class="club-card">
+          <div class="club-top">
+            <div class="club-monogram">AY</div>
+            <div>
+              <h3 class="club-name">AYAT Club</h3>
+              <p class="club-field" data-i18n="clubAyatField">للقرآن الكريم</p>
+            </div>
+          </div>
+          <a href="https://gmohammedanes.github.io/AyatClub/" target="_blank" rel="noopener noreferrer" class="club-link" data-i18n="visitClub">زيارة النادي</a>
+        </article>
+
+        <article class="club-card">
+          <div class="club-top">
+            <div class="club-monogram">CP</div>
+            <div>
+              <h3 class="club-name">CINEPIX Club</h3>
+              <p class="club-field" data-i18n="clubCinepixField">للتصوير والمونتاج</p>
+            </div>
+          </div>
+          <a href="https://gmohammedanes.github.io/Cinepix/" target="_blank" rel="noopener noreferrer" class="club-link" data-i18n="visitClub">زيارة النادي</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP Form Connected Directly to Web3Forms -->
+  <section id="rsvp" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag" data-i18n="rsvpTag">تسجيل الحضور الرسمي</div>
+        <h2 class="section-title" data-i18n="rsvpTitle">تأكيد الحضور</h2>
+        <p class="section-subtitle" data-i18n="rsvpSubtitle">
+          يرجى ملء الاستمارة التالية لتأكيد مشاركتكم في اليوم المفتوح يوم الأحد 13 ديسمبر 2026.
+        </p>
+      </div>
+
+      <div class="rsvp-wrapper">
+        <form id="rsvpForm" onsubmit="handleRSVP(event)" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name" class="form-label" data-i18n="labelName">الاسم الكامل *</label>
+              <input type="text" id="name" name="name" class="form-control" required data-i18n-placeholder="phName" placeholder="أدخل اسمك الكامل" />
+            </div>
+
+            <div class="form-group">
+              <label for="role" class="form-label" data-i18n="labelRole">الصفة / القسم *</label>
+              <input type="text" id="role" name="role" class="form-control" required data-i18n-placeholder="phRole" placeholder="مثال: طالب إعلام واتصال / عضو نادي" />
+            </div>
+
+            <div class="form-group">
+              <label for="contact" class="form-label" data-i18n="labelContact">البريد الإلكتروني أو الهاتف *</label>
+              <input type="text" id="contact" name="contact" class="form-control" required data-i18n-placeholder="phContact" placeholder="example@email.com أو 05xxxxxxxx" />
+            </div>
+
+            <div class="form-group">
+              <label for="attendance" class="form-label" data-i18n="labelAttendance">حالة الحضور *</label>
+              <select id="attendance" name="attendance" class="form-control" required>
+                <option value="" data-i18n="optDefault">اختر حالة الحضور</option>
+                <option value="حاضر بكل تأكيد" data-i18n="optYes">حاضر بكل تأكيد</option>
+                <option value="ربما أحضر" data-i18n="optMaybe">ربما أحضر</option>
+                <option value="أعتذر عن الحضور" data-i18n="optNo">أعتذر عن الحضور</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <button type="submit" id="submitBtn" class="submit-btn" data-i18n="submitBtn">
+                تأكيد الحضور
+              </button>
+            </div>
+          </div>
+
+          <div id="formStatus" class="status-banner" role="alert"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand" data-i18n="footerBrand">UNIPRO CLUB — النادي السمعي البصري • جامعة محمد البشير الإبراهيمي</div>
+      <div class="footer-copy" data-i18n="footerCopy">© 2026 النادي السمعي البصري Unipro — جميع الحقوق محفوظة.</div>
+    </div>
+  </footer>
+
+  <script>
+    const WEB3FORMS_ACCESS_KEY = "cc914733-643a-446d-9854-2f060d01ac73";
+    let currentLang = "ar";
+
+    const translations = {
+      ar: {
+        dir: "rtl",
+        htmlLang: "ar",
+        pageTitle: "دعوة رسمية — النادي السمعي البصري Unipro",
+        brandTitle: "UNIPRO CLUB",
+        brandSubtitle: "النادي السمعي البصري — جامعة محمد البشير الإبراهيمي",
+        navCard: "بطاقة الدعوة",
+        navDetails: "تفاصيل اليوم المفتوح",
+        navClubs: "الأندية الخمسة",
+        navRsvp: "تأكيد الحضور",
+        heroBadge: "دعوة رسمية • جامعة محمد البشير الإبراهيمي",
+        heroTitle: "اليوم المفتوح للنادي السمعي البصري <span>Unipro</span>",
+        heroDesc: "مساحة جامعية تجمع طلبة جامعة محمد البشير الإبراهيمي وضيوفها وأعضاء الأندية الطلابية للاحتفاء بصناعة الصورة والصوت والإبداع الطلابي تحت سقف واحد.",
+        chipDate: "الأحد 13 ديسمبر 2026",
+        chipTime: "الساعة 10:00 صباحاً",
+        chipVenue: "قاعة المحاضرات عبد الحميد بن هدوڤة",
+        ctaOpenCard: "افتح بطاقة الدعوة باللمس",
+        ctaRsvp: "تأكيد الحضور الآن",
+        coverKicker: "UNIPRO CLUB • OFFICIAL INVITATION",
+        coverHeading: "بطاقة دعوة رسمية",
+        coverClub: "النادي السمعي البصري — جامعة محمد البشير الإبراهيمي",
+        tapToOpen: "المس البطاقة لفتح الدعوة",
+        tapToClose: "إغلاق أو إعادة فتح البطاقة",
+        letterSalutation: "حضرات الطلبة والضيوف الكرام،",
+        letterBody1: "يتشرف النادي السمعي البصري لجامعة محمد البشير الإبراهيمي (Unipro) بدعوتكم لحضور فعاليات اليوم المفتوح للنادي، في لقاء جامعي يجمع طلبة الجامعة وضيوفها وأعضاء الأندية الطلابية للاحتفاء بالصورة والصوت والمبادرات الإبداعية.",
+        letterBody2: "سيكون هذا الموعد فرصة للتعارف واكتشاف مسارات العمل الطلابي والتقني والفني داخل أنديتنا المتسارعة، وبدايةً جديدة لكل طالب طموح يبحث عن منصة تبرز مواهبه.",
+        letterMeta: "الأحد 13 ديسمبر 2026 • الساعة 10:00 صباحاً • قاعة المحاضرات عبد الحميد بن هدوڤة",
+        signaturesTitle: "الهيئة القيادية للنادي السمعي البصري Unipro",
+        sig1Name: "كنزة ڤاسمي",
+        sig1Role: "رئيسة النادي السمعي البصري Unipro",
+        sig2Name: "وائل غرنوط",
+        sig2Role: "أمين مكتب النادي",
+        sig3Name: "آدم",
+        sig3Role: "نائب رئيس النادي",
+        letterRsvpBtn: "تأكيد الحضور",
+        closeCardBtn: "إغلاق البطاقة",
+        detailsTag: "برنامج ومواعيد التظاهرة",
+        detailsTitle: "تفاصيل اليوم المفتوح",
+        detailsSubtitle: "نرحب بجميع الطلبة والمهتمين بمجالات الإعلام السمعي البصري، التصميم، البرمجة، التنشيط، والأنشطة الثقافية الجامعية.",
+        labelEvent: "المناسبة",
+        valEvent: "اليوم المفتوح للنادي السمعي البصري Unipro",
+        labelDate: "التاريخ",
+        valDate: "الأحد 13 ديسمبر 2026",
+        labelTime: "التوقيت",
+        valTime: "الساعة 10:00 صباحاً",
+        labelVenue: "المكان",
+        valVenue: "قاعة المحاضرات عبد الحميد بن هدوڤة",
+        clubsTag: "منظومة العمل الطلابي",
+        clubsTitle: "الأندية الطلابية المتسارعة — تحت مظلة Unipro",
+        clubsSubtitle: "خمسة أندية، خمسة مسارات إبداعية، وأبواب مفتوحة لكل طالب يريد أن يبدأ من هنا.",
+        clubDigixField: "للرقمنة والتصميم الغرافيكي",
+        clubVoxField: "للتنشيط والتقديم",
+        clubAreaField: "للإنشاد والموسيقى",
+        clubAyatField: "للقرآن الكريم",
+        clubCinepixField: "للتصوير والمونتاج",
+        visitClub: "زيارة النادي",
+        rsvpTag: "تسجيل الحضور الرسمي",
+        rsvpTitle: "تأكيد الحضور",
+        rsvpSubtitle: "يرجى ملء الاستمارة التالية لتأكيد مشاركتكم في اليوم المفتوح يوم الأحد 13 ديسمبر 2026.",
+        labelName: "الاسم الكامل *",
+        phName: "أدخل اسمك الكامل",
+        labelRole: "الصفة / القسم *",
+        phRole: "مثال: طالب إعلام واتصال / عضو نادي",
+        labelContact: "البريد الإلكتروني أو الهاتف *",
+        phContact: "example@email.com أو 05xxxxxxxx",
+        labelAttendance: "حالة الحضور *",
+        optDefault: "اختر حالة الحضور",
+        optYes: "حاضر بكل تأكيد",
+        optMaybe: "ربما أحضر",
+        optNo: "أعتذر عن الحضور",
+        submitBtn: "تأكيد الحضور",
+        sendingBtn: "جاري الإرسال...",
+        validationError: "يرجى ملء جميع الحقول المطلوبة قبل إرسال تأكيد الحضور.",
+        successMsg: "تم استلام تأكيد حضوركم بنجاح. شكراً لكم ونتطلع إلى حضوركم.",
+        errorMsg: "تعذر إرسال تأكيد الحضور حالياً. يرجى التحقق من الاتصال بالإنترنت والمحاولة مرة أخرى.",
+        footerBrand: "UNIPRO CLUB — النادي السمعي البصري • جامعة محمد البشير الإبراهيمي",
+        footerCopy: "© 2026 النادي السمعي البصري Unipro — جميع الحقوق محفوظة."
+      },
+      fr: {
+        dir: "ltr",
+        htmlLang: "fr",
+        pageTitle: "Invitation Officielle — Club Audiovisuel Unipro",
+        brandTitle: "UNIPRO CLUB",
+        brandSubtitle: "Club Audiovisuel — Université Mohamed El Bachir El Ibrahimi",
+        navCard: "Carte d'Invitation",
+        navDetails: "Journée Portes Ouvertes",
+        navClubs: "Les 5 Clubs",
+        navRsvp: "Confirmer Présence",
+        heroBadge: "INVITATION OFFICIELLE • UNIVERSITÉ MOHAMED EL BACHIR EL IBRAHIMI",
+        heroTitle: "Journée Portes Ouvertes du Club Audiovisuel <span>Unipro</span>",
+        heroDesc: "Un espace universitaire réunissant les étudiants de l'Université Mohamed El Bachir El Ibrahimi, leurs invités et les membres des clubs autour de l'image, du son et de la créativité étudiante.",
+        chipDate: "Dimanche 13 Décembre 2026",
+        chipTime: "10h00",
+        chipVenue: "Amphithéâtre Abdelhamid Ben Hadouga",
+        ctaOpenCard: "Toucher pour Ouvrir l'Invitation",
+        ctaRsvp: "Confirmer ma Présence",
+        coverKicker: "UNIPRO CLUB • OFFICIAL INVITATION",
+        coverHeading: "Carte d'Invitation Officielle",
+        coverClub: "Club Audiovisuel — Université Mohamed El Bachir El Ibrahimi",
+        tapToOpen: "Touchez la carte pour ouvrir l'invitation",
+        tapToClose: "Fermer ou rouvrir la carte",
+        letterSalutation: "Chers étudiants, membres et invités,",
+        letterBody1: "Le Club Audiovisuel de l'Université Mohamed El Bachir El Ibrahimi (Unipro) a l'honneur de vous convier à sa Journée Portes Ouvertes, un rendez-vous universitaire célébrant l'image, le son, l'engagement et l'initiative étudiante.",
+        letterBody2: "Cet événement sera l'occasion de découvrir nos cinq clubs accélérés et de trouver votre voie créative, technique ou culturelle au sein de la vie universitaire.",
+        letterMeta: "Dimanche 13 Décembre 2026 • 10h00 • Amphithéâtre Abdelhamid Ben Hadouga",
+        signaturesTitle: "Bureau Exécutif du Club Audiovisuel Unipro",
+        sig1Name: "Kenza Gasmi",
+        sig1Role: "Présidente du Club Audiovisuel Unipro",
+        sig2Name: "Ouail Gharnout",
+        sig2Role: "Secrétaire de Bureau",
+        sig3Name: "Adem",
+        sig3Role: "Vice-Président du Club",
+        letterRsvpBtn: "Confirmer Présence",
+        closeCardBtn: "Fermer la Carte",
+        detailsTag: "PROGRAMME & INFORMATIONS",
+        detailsTitle: "Détails de la Journée Portes Ouvertes",
+        detailsSubtitle: "Nous accueillons tous les étudiants et passionnés d'audiovisuel, de design, de programmation, d'animation et d'activités culturelles.",
+        labelEvent: "Événement",
+        valEvent: "Journée Portes Ouvertes du Club Audiovisuel Unipro",
+        labelDate: "Date",
+        valDate: "Dimanche 13 Décembre 2026",
+        labelTime: "Horaire",
+        valTime: "10h00",
+        labelVenue: "Lieu",
+        valVenue: "Amphithéâtre Abdelhamid Ben Hadouga",
+        clubsTag: "ÉCOSYSTÈME ÉTUDIANT",
+        clubsTitle: "Les 5 Clubs Étudiants Accélérés — Sous l'Égide d'Unipro",
+        clubsSubtitle: "Cinq clubs, cinq parcours créatifs et des portes ouvertes pour chaque étudiant souhaitant débuter ici.",
+        clubDigixField: "Numérisation & Design Graphique",
+        clubVoxField: "Animation & Présentation",
+        clubAreaField: "Chant & Musique",
+        clubAyatField: "Saint Coran",
+        clubCinepixField: "Photographie & Montage",
+        visitClub: "Visiter le Club",
+        rsvpTag: "CONFIRMATION OFFICIELLE",
+        rsvpTitle: "Confirmation de Présence",
+        rsvpSubtitle: "Veuillez remplir le formulaire ci-dessous pour confirmer votre présence le dimanche 13 décembre 2026.",
+        labelName: "Nom complet *",
+        phName: "Entrez votre nom complet",
+        labelRole: "Statut / Département *",
+        phRole: "Ex. : Étudiant Information & Communication / Membre",
+        labelContact: "Email ou Téléphone *",
+        phContact: "exemple@email.com ou 05xxxxxxxx",
+        labelAttendance: "Statut de présence *",
+        optDefault: "Choisir le statut de présence",
+        optYes: "Présent avec certitude",
+        optMaybe: "Peut-être présent",
+        optNo: "Absent / Excusé",
+        submitBtn: "Confirmer la Présence",
+        sendingBtn: "Envoi en cours...",
+        validationError: "Veuillez remplir tous les champs obligatoires avant d'envoyer votre confirmation.",
+        successMsg: "Votre confirmation de présence a bien été reçue. Merci et au plaisir de vous accueillir.",
+        errorMsg: "Impossible d'envoyer la confirmation pour le moment. Veuillez vérifier votre connexion et réessayer.",
+        footerBrand: "UNIPRO CLUB — Club Audiovisuel • Université Mohamed El Bachir El Ibrahimi",
+        footerCopy: "© 2026 Club Audiovisuel Unipro — Tous droits réservés."
+      },
+      en: {
+        dir: "ltr",
+        htmlLang: "en",
+        pageTitle: "Official Invitation — Unipro Audiovisual Club",
+        brandTitle: "UNIPRO CLUB",
+        brandSubtitle: "Audiovisual Club — Mohamed El Bachir El Ibrahimi University",
+        navCard: "Invitation Card",
+        navDetails: "Open Day Details",
+        navClubs: "Five Clubs",
+        navRsvp: "RSVP",
+        heroBadge: "OFFICIAL INVITATION • MOHAMED EL BACHIR EL IBRAHIMI UNIVERSITY",
+        heroTitle: "Unipro Audiovisual Club <span>Open Day</span>",
+        heroDesc: "A university gathering bringing together Mohamed El Bachir El Ibrahimi University students, guests, and club members to celebrate visual storytelling, sound, and student creativity.",
+        chipDate: "Sunday, December 13, 2026",
+        chipTime: "10:00 AM",
+        chipVenue: "Abdelhamid Ben Hadouga Lecture Hall",
+        ctaOpenCard: "Tap to Open Invitation Card",
+        ctaRsvp: "Confirm Attendance",
+        coverKicker: "UNIPRO CLUB • OFFICIAL INVITATION",
+        coverHeading: "Official Invitation Card",
+        coverClub: "Audiovisual Club — Mohamed El Bachir El Ibrahimi University",
+        tapToOpen: "Tap the card to open invitation",
+        tapToClose: "Close or reopen the card",
+        letterSalutation: "Dear Students, Guests, and Members,",
+        letterBody1: "The Audiovisual Club of Mohamed El Bachir El Ibrahimi University (Unipro) is pleased to invite you to attend its Open Day, bringing students, guests, and club members together to celebrate sound, image, and student initiative.",
+        letterBody2: "This gathering offers a welcoming space to connect, explore our five accelerated student clubs, and start your creative, technical, or cultural journey on campus.",
+        letterMeta: "Sunday, December 13, 2026 • 10:00 AM • Abdelhamid Ben Hadouga Lecture Hall",
+        signaturesTitle: "Unipro Audiovisual Club Leadership",
+        sig1Name: "Kenza Gasmi",
+        sig1Role: "President of Unipro Audiovisual Club",
+        sig2Name: "Ouail Gharnout",
+        sig2Role: "Club Office Secretary",
+        sig3Name: "Adem",
+        sig3Role: "Vice President of the Club",
+        letterRsvpBtn: "Confirm Attendance",
+        closeCardBtn: "Close Card",
+        detailsTag: "EVENT SCHEDULE & VENUE",
+        detailsTitle: "Open Day Details",
+        detailsSubtitle: "We welcome all students and enthusiasts interested in audiovisual media, graphic design, programming, hosting, and student clubs.",
+        labelEvent: "Event",
+        valEvent: "Unipro Audiovisual Club Open Day",
+        labelDate: "Date",
+        valDate: "Sunday, December 13, 2026",
+        labelTime: "Time",
+        valTime: "10:00 AM",
+        labelVenue: "Venue",
+        valVenue: "Abdelhamid Ben Hadouga Lecture Hall",
+        clubsTag: "STUDENT CLUB ECOSYSTEM",
+        clubsTitle: "Five Accelerated Student Clubs — Under Unipro",
+        clubsSubtitle: "Five clubs, five creative tracks, and open doors for every student ready to start right here.",
+        clubDigixField: "Digitalization & Graphic Design",
+        clubVoxField: "Hosting & Presentation",
+        clubAreaField: "Nasheed & Music",
+        clubAyatField: "Holy Quran",
+        clubCinepixField: "Photography & Video Editing",
+        visitClub: "Visit Club",
+        rsvpTag: "OFFICIAL ATTENDANCE CONFIRMATION",
+        rsvpTitle: "Confirm Attendance",
+        rsvpSubtitle: "Please fill out the form below to confirm your attendance on Sunday, December 13, 2026.",
+        labelName: "Full Name *",
+        phName: "Enter your full name",
+        labelRole: "Role / Department *",
+        phRole: "e.g., Media Student / Club Member",
+        labelContact: "Email or Phone *",
+        phContact: "example@email.com or 05xxxxxxxx",
+        labelAttendance: "Attendance Status *",
+        optDefault: "Select attendance status",
+        optYes: "Definitely Attending",
+        optMaybe: "Maybe Attending",
+        optNo: "Unable to Attend",
+        submitBtn: "Confirm Attendance",
+        sendingBtn: "Sending...",
+        validationError: "Please fill in all required fields before submitting your RSVP.",
+        successMsg: "Your attendance confirmation has been received. Thank you and we look forward to welcoming you.",
+        errorMsg: "Unable to send your confirmation right now. Please check your connection and try again.",
+        footerBrand: "UNIPRO CLUB — Audiovisual Club • Mohamed El Bachir El Ibrahimi University",
+        footerCopy: "© 2026 Unipro Audiovisual Club — All rights reserved."
+      }
+    };
+
+    function setLang(lang) {
+      if (!translations[lang]) return;
+      currentLang = lang;
+      const dict = translations[lang];
+
+      document.body.setAttribute("dir", dict.dir);
+      document.documentElement.setAttribute("lang", dict.htmlLang);
+      document.title = dict.pageTitle;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => btn.classList.remove("active"));
+      const activeBtn = document.getElementById("btn-" + lang);
+      if (activeBtn) activeBtn.classList.add("active");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key] !== undefined) {
+          el.setAttribute("placeholder", dict[key]);
+        }
+      });
+
+      updateCardPillText();
+    }
+
+    function updateCardPillText() {
+      const cardBox = document.getElementById("cardBox");
+      const tapActionLabel = document.getElementById("tapActionLabel");
+      const dict = translations[currentLang];
+      if (!cardBox || !tapActionLabel) return;
+      tapActionLabel.textContent = cardBox.classList.contains("is-open") ? dict.tapToClose : dict.tapToOpen;
+    }
+
+    function toggleCard(forceState) {
+      const cardBox = document.getElementById("cardBox");
+      if (!cardBox) return;
+      if (typeof forceState === "boolean") {
+        cardBox.classList.toggle("is-open", forceState);
+      } else {
+        cardBox.classList.toggle("is-open");
+      }
+      updateCardPillText();
+    }
+
+    function openCardAndScroll() {
+      toggleCard(true);
+      const target = document.getElementById("invitation-card");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function showStatus(type, message) {
+      const box = document.getElementById("formStatus");
+      if (!box) return;
+      box.className = "status-banner " + type;
+      box.textContent = message;
+    }
+
+    async function handleRSVP(event) {
+      event.preventDefault();
+      const dict = translations[currentLang];
+      const form = document.getElementById("rsvpForm");
+      const submitBtn = document.getElementById("submitBtn");
+
+      const name = document.getElementById("name").value.trim();
+      const role = document.getElementById("role").value.trim();
+      const contact = document.getElementById("contact").value.trim();
+      const attendance = document.getElementById("attendance").value.trim();
+
+      if (!name || !role || !contact || !attendance) {
+        showStatus("error", dict.validationError);
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = dict.sendingBtn;
+      showStatus("", "");
+      document.getElementById("formStatus").className = "status-banner";
+
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: "Unipro Official Invitation RSVP",
+            from_name: "Unipro Invitation Portal",
+            language: currentLang.toUpperCase(),
+            name: name,
+            role: role,
+            contact: contact,
+            attendance: attendance
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data && data.success === true) {
+          showStatus("success", dict.successMsg);
+          form.reset();
+        } else {
+          const serverMsg = data && data.message ? ` (${data.message})` : "";
+          showStatus("error", dict.errorMsg + serverMsg);
+        }
+      } catch (err) {
+        showStatus("error", dict.errorMsg);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = dict.submitBtn;
+      }
+    }
+  </script>
+</body>
+</html>
